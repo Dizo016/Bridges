@@ -1,4 +1,5 @@
-﻿using Bridges.Application.Clients.Interfaces;
+﻿using Bridges.Application.Clients.DTOs;
+using Bridges.Application.Clients.Interfaces;
 using Bridges.Domain.Entities;
 using System;
 using System.Collections.Generic;
@@ -25,6 +26,20 @@ namespace Bridges.Application.Clients.Services
                 Phone = "987654321"
             }   
         ];
+
+        public Client Create(CreateClientRequest request)
+        {
+            var Client = new Client
+            {
+                Id = _clients.Max(client => client.Id) + 1,
+                Name = request.Name,
+                Email = request.Email,
+                Phone = request.Phone
+            };
+
+            _clients.Add(Client);
+            return Client;
+        }
 
         public IEnumerable<Client> GetAll()
         {

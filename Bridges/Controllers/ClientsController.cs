@@ -1,4 +1,5 @@
-﻿using Bridges.Application.Clients.Interfaces;
+﻿using Bridges.Application.Clients.DTOs;
+using Bridges.Application.Clients.Interfaces;
 using Bridges.Domain.Entities;
 using Microsoft.AspNetCore.Mvc;
 
@@ -31,6 +32,17 @@ namespace Bridges.Controllers
                 return NotFound();
             }
             return Ok(client);
+        }
+
+        public ActionResult<Client> Create(CreateClientRequest request)
+        {
+            var client = _clientService.Create(request);
+
+            return CreatedAtAction(
+                nameof(GetById),
+                new { id = client.Id },
+                client
+                );
         }
     }
 }

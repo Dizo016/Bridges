@@ -1,6 +1,14 @@
-@Bridges_HostAddress = http://localhost:5020
+@Bridges_HostAddress = https://localhost:7017
 
 GET {{Bridges_HostAddress}}/weatherforecast/
 Accept: application/json
 
 ###
+POST {{Bridges_HostAddress}}/Clients
+Content-Type: application/json
+
+{
+  "name": "Diego Silva",
+  "email": "diego@email.com",
+  "phone": "123456789"
+}
