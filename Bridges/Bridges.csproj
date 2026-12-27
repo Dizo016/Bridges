@@ -12,6 +12,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Bridges.Application\Bridges.Application.csproj" />
+    <ProjectReference Include="..\Bridges.Domain\Bridges.Domain.csproj" />
   </ItemGroup>
 
 </Project>

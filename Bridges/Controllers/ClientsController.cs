@@ -1,4 +1,5 @@
-﻿using Bridges.Domain.Entities;
+﻿using Bridges.Application.Clients.Interfaces;
+using Bridges.Domain.Entities;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Bridges.Controllers
@@ -7,27 +8,29 @@ namespace Bridges.Controllers
     [Route("[controller]")]
     public class ClientsController : ControllerBase
     {
-        private static readonly List<Client> Clients = new()
-        {
-            new Client
-            {
-                Id = 1,
-                Name = "John Smith",
-                Email = "john@example.com",
-                Phone = "123456789"
-            },
-            new Client
-            {
-                Id = 2,
-                Name = "Mary Johnson",
-                Email = "mary@example.com",
-                Phone = "987654321"
-            }
-        };
+        private readonly IClientService _clientService;
 
+        public ClientsController(IClientService clientService)
+        {
+            _clientService = clientService;
+        }
+
+        [HttpGet]
         public ActionResult<IEnumerable<Client>> GetAll()
         {
-            return Ok(Clients);
+            var clients = _clientService.GetAll();
+            return Ok(clients);
+        }
+
+        [HttpGet("{id:int}")]
+        public ActionResult<Client> GetById(int id)
+        {
+            var client = _clientService.GetById(id);
+            if (client == null)
+            {
+                return NotFound();
+            }
+            return Ok(client);
         }
     }
 }
