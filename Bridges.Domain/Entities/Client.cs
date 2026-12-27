@@ -1,4 +1,4 @@
-﻿namespace Bridges.Models
+﻿namespace Bridges.Domain.Entities
 {
     public class Client
     {

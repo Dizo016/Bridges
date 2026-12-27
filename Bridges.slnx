@@ -1,3 +1,5 @@
 <Solution>
+  <Project Path="Bridges.Application/Bridges.Application.csproj" Id="d5d24e62-5a76-4023-a837-c8a26476293d" />
+  <Project Path="Bridges.Domain/Bridges.Domain.csproj" Id="db026533-a234-4f86-978a-78a7d1d7574a" />
   <Project Path="Bridges/Bridges.csproj" />
 </Solution>
