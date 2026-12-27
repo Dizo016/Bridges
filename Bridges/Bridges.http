@@ -21,3 +21,7 @@ Content-Type: application/json
   "email": "diego.updated@email.com",
   "phone": "11999999999"
 }
+
+###
+DELETE {{Bridges_HostAddress}}/Clients/3
+

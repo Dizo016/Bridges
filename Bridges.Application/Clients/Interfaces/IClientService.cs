@@ -17,6 +17,10 @@ namespace Bridges.Application.Clients.Interfaces
         //metodo para criar um novo cliente
         Client Create(CreateClientRequest request);
 
+        //metodo para atualizar um cliente existente
         Client? Update(int id, UpdateClientRequest request);
+
+        //metodo para deletar um cliente existente
+        bool Delete(int id);
     }
 }

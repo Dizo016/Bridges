@@ -41,6 +41,18 @@ namespace Bridges.Application.Clients.Services
             return Client;
         }
 
+        public bool Delete(int id)
+        {
+            var client = GetById(id);
+            if(client is null)
+            {
+                return false;
+            }
+
+            _clients.Remove(client);
+            return true;
+        }
+
         public IEnumerable<Client> GetAll()
         {
             return _clients;

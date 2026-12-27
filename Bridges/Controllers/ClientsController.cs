@@ -46,6 +46,19 @@ namespace Bridges.Controllers
                 );
         }
 
+        [HttpDelete("{id:int}")]
+        public IActionResult Delete(int id)
+        {
+            var deleted = _clientService.Delete(id);
+
+            if (!deleted)
+            {
+                return NotFound();
+            }
+
+            return NoContent();
+        }
+
         [HttpPut("{id:int}")]
         public ActionResult<Client> Update(int id, UpdateClientRequest request)
         {
