@@ -14,6 +14,9 @@ namespace Bridges.Application.Clients.Interfaces
         //metodo para obter um cliente pelo id
         Client? GetById(int id);
 
+        //metodo para criar um novo cliente
         Client Create(CreateClientRequest request);
+
+        Client? Update(int id, UpdateClientRequest request);
     }
 }

@@ -50,5 +50,21 @@ namespace Bridges.Application.Clients.Services
         {
             return _clients.FirstOrDefault(client => client.Id == id);
         }
+
+        public Client? Update(int id, UpdateClientRequest request)
+        {
+            var client = GetById(id);
+
+            if(client == null)
+            {
+                return null;
+            }
+
+            client.Name = request.Name;
+            client.Email = request.Email;
+            client.Phone = request.Phone;
+
+            return client;
+        }
     }
 }

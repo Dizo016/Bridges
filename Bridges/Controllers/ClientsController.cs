@@ -34,6 +34,7 @@ namespace Bridges.Controllers
             return Ok(client);
         }
 
+        [HttpPost]
         public ActionResult<Client> Create(CreateClientRequest request)
         {
             var client = _clientService.Create(request);
@@ -43,6 +44,18 @@ namespace Bridges.Controllers
                 new { id = client.Id },
                 client
                 );
+        }
+
+        [HttpPut("{id:int}")]
+        public ActionResult<Client> Update(int id, UpdateClientRequest request)
+        {
+            var client = _clientService.Update(id, request);
+
+            if (client is null)
+            {
+                return NotFound();
+            }
+            return Ok(client);
         }
     }
 }

@@ -12,3 +12,12 @@ Content-Type: application/json
   "email": "diego@email.com",
   "phone": "123456789"
 }
+
+###
+PUT {{Bridges_HostAddress}}/Clients/3
+Content-Type: application/json
+{
+  "name": "Diego Silva Updated",
+  "email": "diego.updated@email.com",
+  "phone": "11999999999"
+}
