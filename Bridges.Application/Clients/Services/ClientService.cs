@@ -9,65 +9,58 @@ namespace Bridges.Application.Clients.Services
 {
     public class ClientService : IClientService
     {
-        private readonly List<Client> _clients =
-        [
-            new Client
-            {
-                Id = 1,
-                Name = "John Smith",
-                Email = "john@example.com",
-                Phone = "123456789"
-            },
-            new Client
-            {
-                Id = 2,
-                Name = "Mary Johnson",
-                Email = "mary@example.com",
-                Phone = "987654321"
-            }   
-        ];
+        private readonly IClientRepository _clientRepository;
+
+        public ClientService(IClientRepository clientRepository)
+        {
+            _clientRepository = clientRepository;
+        }
 
         public Client Create(CreateClientRequest request)
         {
-            var Client = new Client
+            var client = new Client
             {
-                Id = _clients.Max(client => client.Id) + 1,
                 Name = request.Name,
                 Email = request.Email,
                 Phone = request.Phone
             };
 
-            _clients.Add(Client);
-            return Client;
+            _clientRepository.Add(client);
+            _clientRepository.SaveChanges();
+
+            return client;
         }
 
         public bool Delete(int id)
         {
-            var client = GetById(id);
-            if(client is null)
+            var client = _clientRepository.GetById(id);
+
+            if (client is null)
             {
                 return false;
             }
 
-            _clients.Remove(client);
+            _clientRepository.Delete(client);
+            _clientRepository.SaveChanges();
+
             return true;
         }
 
         public IEnumerable<Client> GetAll()
         {
-            return _clients;
+            return _clientRepository.GetAll();
         }
 
         public Client? GetById(int id)
         {
-            return _clients.FirstOrDefault(client => client.Id == id);
+            return _clientRepository.GetById(id);
         }
 
         public Client? Update(int id, UpdateClientRequest request)
         {
-            var client = GetById(id);
+            var client = _clientRepository.GetById(id);
 
-            if(client == null)
+            if (client is null)
             {
                 return null;
             }
@@ -75,6 +68,9 @@ namespace Bridges.Application.Clients.Services
             client.Name = request.Name;
             client.Email = request.Email;
             client.Phone = request.Phone;
+
+            _clientRepository.Update(client);
+            _clientRepository.SaveChanges();
 
             return client;
         }
