@@ -1,6 +1,7 @@
 using Bridges.Application.Clients.Interfaces;
 using Bridges.Application.Clients.Services;
 using Bridges.Infrastructure.Data;
+using Bridges.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -17,7 +18,11 @@ builder.Services.AddDbContext<AppDbContext>(options =>
         )
     );
 
-builder.Services.AddSingleton<IClientService, ClientService>();
+//Alterado para persistencia em banco de dados
+//builder.Services.AddSingleton<IClientService, ClientService>();
+
+builder.Services.AddScoped<IClientService, ClientService>();
+builder.Services.AddScoped<IClientRepository, ClientRepository>();
 
 var app = builder.Build();
 

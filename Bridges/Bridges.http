@@ -25,3 +25,13 @@ Content-Type: application/json
 ###
 DELETE {{Bridges_HostAddress}}/Clients/3
 
+###
+PUT https://localhost:7017/Clients/1
+Content-Type: application/json
+
+{
+    "name": "Diego Silva Updated",
+    "email": "diego.updated@email.com",
+    "phone": "11999999999"
+}
+
