@@ -1,10 +1,10 @@
+import Dashboard from './pages/dashboard/Dashboard'
 import MainLayout from './components/layout/MainLayout';
 
 function App() {
   return (
     <MainLayout>
-      <h1>Bem-vindo à Bridges</h1>
-      <p>Frontend iniciando com sucesso</p>
+      <Dashboard />
     </MainLayout>
   )
 }
