@@ -9,18 +9,18 @@ namespace Bridges.Application.Clients.Interfaces
     public interface IClientService
     {
         //metodo para obter todos os clientes
-        IEnumerable<Client> GetAll();
+        Task <IEnumerable<Client>> GetAllAsync();
 
         //metodo para obter um cliente pelo id
-        Client? GetById(int id);
+        Task <Client?> GetByIdAsync(int id);
 
         //metodo para criar um novo cliente
-        Client Create(CreateClientRequest request);
+        Task <Client> CreateAsync(CreateClientRequest request);
 
         //metodo para atualizar um cliente existente
-        Client? Update(int id, UpdateClientRequest request);
+        Task <Client?> UpdateAsync(int id, UpdateClientRequest request);
 
         //metodo para deletar um cliente existente
-        bool Delete(int id);
+        Task <bool> DeleteAsync(int id);
     }
 }

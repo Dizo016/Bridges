@@ -7,16 +7,16 @@ namespace Bridges.Application.Clients.Interfaces
 {
     public interface IClientRepository
     {
-        IEnumerable<Client> GetAll();
+        Task<IEnumerable<Client>> GetAllAsync();
 
-        Client? GetById(int id);
+        Task<Client?> GetByIdAsync(int id);
 
-        void Add(Client client);
+        Task AddAsync(Client client);
 
         void Update(Client client);
 
         void Delete(Client client);
 
-        void SaveChanges();
+        Task SaveChangesAsync();
     }
 }

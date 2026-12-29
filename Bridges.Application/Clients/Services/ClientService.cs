@@ -9,6 +9,8 @@ namespace Bridges.Application.Clients.Services
 {
     public class ClientService : IClientService
     {
+
+        //Injeção de dependência do repositório de clientes
         private readonly IClientRepository _clientRepository;
 
         public ClientService(IClientRepository clientRepository)
@@ -16,7 +18,8 @@ namespace Bridges.Application.Clients.Services
             _clientRepository = clientRepository;
         }
 
-        public Client Create(CreateClientRequest request)
+        //Implementação dos métodos da interface IClientService
+        public async Task <Client> CreateAsync(CreateClientRequest request)
         {
             var client = new Client
             {
@@ -25,40 +28,25 @@ namespace Bridges.Application.Clients.Services
                 Phone = request.Phone
             };
 
-            _clientRepository.Add(client);
-            _clientRepository.SaveChanges();
+            await _clientRepository.AddAsync(client);
+            await _clientRepository.SaveChangesAsync();
 
             return client;
         }
 
-        public bool Delete(int id)
+        public async Task<IEnumerable<Client>> GetAllAsync()
         {
-            var client = _clientRepository.GetById(id);
-
-            if (client is null)
-            {
-                return false;
-            }
-
-            _clientRepository.Delete(client);
-            _clientRepository.SaveChanges();
-
-            return true;
+            return await _clientRepository.GetAllAsync();
         }
 
-        public IEnumerable<Client> GetAll()
+        public async Task<Client?> GetByIdAsync(int id)
         {
-            return _clientRepository.GetAll();
+            return await _clientRepository.GetByIdAsync(id);
         }
 
-        public Client? GetById(int id)
+        public async Task<Client?> UpdateAsync(int id, UpdateClientRequest request)
         {
-            return _clientRepository.GetById(id);
-        }
-
-        public Client? Update(int id, UpdateClientRequest request)
-        {
-            var client = _clientRepository.GetById(id);
+            var client = await _clientRepository.GetByIdAsync(id);
 
             if (client is null)
             {
@@ -70,9 +58,24 @@ namespace Bridges.Application.Clients.Services
             client.Phone = request.Phone;
 
             _clientRepository.Update(client);
-            _clientRepository.SaveChanges();
+            await _clientRepository.SaveChangesAsync();
 
             return client;
         }
+
+        public async Task <bool> DeleteAsync(int id)
+        {
+            var client = await _clientRepository.GetByIdAsync(id);
+
+            if (client is null)
+            {
+                return false;
+            }
+
+            _clientRepository.Delete(client);
+            await _clientRepository.SaveChangesAsync();
+
+            return true;
+        }       
     }
 }

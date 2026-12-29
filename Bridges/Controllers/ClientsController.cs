@@ -9,6 +9,7 @@ namespace Bridges.Controllers
     [Route("[controller]")]
     public class ClientsController : ControllerBase
     {
+        //Injeção de dependência do serviço de clientes
         private readonly IClientService _clientService;
 
         public ClientsController(IClientService clientService)
@@ -16,17 +17,19 @@ namespace Bridges.Controllers
             _clientService = clientService;
         }
 
+        //Chamada dos métodos do serviço de clientes para cada rota da API
+
         [HttpGet]
-        public ActionResult<IEnumerable<Client>> GetAll()
+        public async Task <ActionResult<IEnumerable<Client>>> GetAll()
         {
-            var clients = _clientService.GetAll();
+            var clients = await _clientService.GetAllAsync();
             return Ok(clients);
         }
 
         [HttpGet("{id:int}")]
-        public ActionResult<Client> GetById(int id)
+        public async Task <ActionResult<Client>> GetById(int id)
         {
-            var client = _clientService.GetById(id);
+            var client = await _clientService.GetByIdAsync(id);
             if (client == null)
             {
                 return NotFound();
@@ -35,9 +38,9 @@ namespace Bridges.Controllers
         }
 
         [HttpPost]
-        public ActionResult<Client> Create(CreateClientRequest request)
+        public async Task <ActionResult<Client>> Create(CreateClientRequest request)
         {
-            var client = _clientService.Create(request);
+            var client = await _clientService.CreateAsync(request);
 
             return CreatedAtAction(
                 nameof(GetById),
@@ -47,9 +50,9 @@ namespace Bridges.Controllers
         }
 
         [HttpDelete("{id:int}")]
-        public IActionResult Delete(int id)
+        public async Task <IActionResult> Delete(int id)
         {
-            var deleted = _clientService.Delete(id);
+            var deleted = await _clientService.DeleteAsync(id);
 
             if (!deleted)
             {
@@ -60,9 +63,9 @@ namespace Bridges.Controllers
         }
 
         [HttpPut("{id:int}")]
-        public ActionResult<Client> Update(int id, UpdateClientRequest request)
+        public async Task <ActionResult<Client>> Update(int id, UpdateClientRequest request)
         {
-            var client = _clientService.Update(id, request);
+            var client = await _clientService.UpdateAsync(id, request);
 
             if (client is null)
             {
