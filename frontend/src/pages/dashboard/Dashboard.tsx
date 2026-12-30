@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Box, Paper, Typography } from '@mui/material'
+import { Box, Grid, Typography } from '@mui/material'
+import StatCard from '../../components/common/StatCard'
 
 import { getClients } from '../../services/clientService'
 import type { Client } from '../../types/client'
@@ -34,23 +35,14 @@ function Dashboard() {
                 Bem-vindo ao Bridges. Aqui você acompanha os principais dados da aplicação.
             </Typography>
 
-            <Paper
-                elevation={0}
-                sx={{
-                    p: 3,
-                    border: '1px solid',
-                    borderColor: 'divider',
-                    borderRadius: 2,
-                }}
-            >
-                <Typography variant="subtitle2" color="text.secondary">
-                    Clientes cadastrados
-                </Typography>
-
-                <Typography variant="h4" sx={{ fontWeight: 600, mt: 1 }}>
-                    {loading ? '...' : error ? 'Erro' : clients.length}
-                </Typography>
-            </Paper>
+            <Grid container spacing={3}>
+                <Grid size={{ xs: 12, sm: 6, md: 4}}>
+                    <StatCard
+                title="Clientes cadastrados"
+                value={loading ? '...' : error ? 'Erro' : clients.length}
+            />
+                </Grid>
+            </Grid>            
         </Box>
     )
 }
