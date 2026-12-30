@@ -33,7 +33,12 @@ function ClientTable({ clients }: ClientTableProps) {
                         <TableRow key={client.id}>
                             <TableCell>{client.name}</TableCell>
                             <TableCell>{client.email}</TableCell>
-                            <TableCell>{client.phone}</TableCell>
+                            <TableCell>
+                                {client.phone.replace(
+                                    /^(\d{2})(\d{5})(\d{4})$/,
+                                    '($1)$2-$3'
+                                )}
+                            </TableCell>
                         </TableRow>
                     ))}
                 </TableBody>

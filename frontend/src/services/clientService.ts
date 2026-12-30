@@ -13,3 +13,19 @@ export async function getClients(): Promise<Client[]> {
 
     return clients
 }
+
+export async function createClient(client: Omit<Client, 'id'>): Promise<Client> {
+    const response = await fetch(`${API_URL}/Clients`, {
+        method: 'POST',
+        headers: {
+            'content-Type': 'application/json',
+        },
+        body: JSON.stringify(client),
+    })
+    if(!response.ok) {
+        throw new Error('Não foi possível cadastrar o cliente.')
+    }
+    const createClient: Client = await response.json()
+
+    return createClient    
+}
